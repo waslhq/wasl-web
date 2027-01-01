@@ -2,6 +2,8 @@
 export const site = {
   url: 'https://waslhq.com',
   docs: 'https://docs.waslhq.com',
+  // The folder the site is served from, such as /wasl-web. Empty at the top of a domain.
+  base: (process.env.WASL_WEB_BASE || '').replace(/\/+$/, ''),
   // Turn on only when the images on ghcr.io/waslhq are public. See "Release day" in README.md.
   released: process.env.WASL_WEB_RELEASED === 'true' || false,
   version: ''

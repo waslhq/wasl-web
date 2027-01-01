@@ -24,7 +24,11 @@ for (const page of pages) {
       continue;
     }
     if (/^https?:/.test(target)) continue;
-    const [address, anchor] = target.split('#');
+    if (target.startsWith('/') && !target.startsWith(`${site.base}/`)) {
+      problems.push(`${page}: ${target} is outside ${site.base}`);
+      continue;
+    }
+    const [address, anchor] = (target.startsWith('/') ? target.slice(site.base.length) : target).split('#');
     const file = address === '' ? page : address === '/' ? 'index.html' : address.replace(/^\//, '');
     if (!fs.existsSync(path.join(dist, file))) problems.push(`${page}: missing ${target}`);
     else if (anchor && !html(file).includes(`id="${anchor}"`)) problems.push(`${page}: no anchor ${target}`);

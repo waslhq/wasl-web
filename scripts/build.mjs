@@ -18,6 +18,9 @@ function render(text) {
     .replaceAll('{{year}}', String(new Date().getFullYear()));
 }
 
+/** Puts the site's folder in front of its own addresses: /pricing.html becomes /wasl-web/pricing.html. */
+const placed = (html) => html.replace(/\b(href|src)="\/(?!\/)/g, `$1="${site.base}/`);
+
 function redirectPage(target) {
   return `<!doctype html><html lang="en"><meta charset="utf-8"><title>This page has moved</title>
 <meta name="robots" content="noindex"><link rel="canonical" href="${target}">
@@ -49,13 +52,13 @@ for (const name of pages) {
     .replaceAll('{{address}}', address)
     .replace('{{content}}', () => source.slice(head[0].length)))
     .replaceAll(`<a href="${address}"`, `<a aria-current="page" href="${address}"`);
-  await fs.writeFile(path.join(dist, name), html);
+  await fs.writeFile(path.join(dist, name), placed(html));
   if (name !== '404.html') listed.push(address);
 }
 
 for (const [from, to] of Object.entries(redirects)) {
   await fs.mkdir(path.dirname(path.join(dist, from)), { recursive: true });
-  await fs.writeFile(path.join(dist, from), redirectPage(to));
+  await fs.writeFile(path.join(dist, from), redirectPage(to.startsWith('/') ? site.base + to : to));
 }
 await fs.writeFile(path.join(dist, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">

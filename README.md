@@ -45,5 +45,9 @@ To see that version before then, run `WASL_WEB_RELEASED=true npm run dev`. Its l
 
 ## Deploy
 
-A push to `main` runs `.github/workflows/deploy-pages.yml`. `waslhq.com` currently shows the `wasl-teaser` repository's
-site; GitHub Pages gives a domain to one repository at a time, so remove it there before adding it here.
+A push to `main` runs `.github/workflows/deploy-pages.yml`, which builds, checks and publishes the site with GitHub
+Pages at https://waslhq.github.io/wasl-web/. The build puts that folder in front of the site's own addresses
+(`WASL_WEB_BASE`); on its own domain it adds nothing.
+
+`waslhq.com` still shows the `wasl-teaser` repository's site. To move it: remove the domain from that repository's Pages
+settings, add it to this one's, then run the workflow again so that the addresses are rebuilt without the folder.
