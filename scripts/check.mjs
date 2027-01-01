@@ -23,7 +23,7 @@ for (const page of pages) {
       if (docs && name && !fs.existsSync(path.join(docs, `${name}.mdx`))) problems.push(`${page}: no such guide ${target}`);
       continue;
     }
-    if (/^https?:/.test(target)) continue;
+    if (/^(https?|mailto):/.test(target)) continue;
     if (target.startsWith('/') && !target.startsWith(`${site.base}/`)) {
       problems.push(`${page}: ${target} is outside ${site.base}`);
       continue;
