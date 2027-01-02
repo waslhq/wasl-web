@@ -248,21 +248,36 @@ td { color: var(--soft); }
   .calls { display: none; }
   .head, .band.blue { background-image: linear-gradient(rgba(12, 19, 34, .78), rgba(12, 19, 34, .78)), url(img/ribbon.svg); background-position: right center; background-size: cover; }
   .foot .in { grid-template-columns: 1fr 1fr; }
-  .foot .about { grid-column: 1 / -1; }
+  .foot .about, .foot .more { grid-column: 1 / -1; }
+  .foot .more { display: grid; grid-template-columns: 1fr 1fr; column-gap: 40px; }
+  .foot .more h2 { grid-column: 1 / -1; }
+  .logo, .links a, .foot div > a { display: flex; align-items: center; min-height: 44px; padding-block: 0; }
+  .links { gap: 0 28px; margin-top: 26px; }
+  .code button { min-height: 44px; }
 }
 @media (max-width: 680px) {
   .parts { grid-template-columns: minmax(0, 1fr); }
   .parts > a, .parts > .wide, .parts > a:last-child { grid-column: auto; }
   .pic { height: 190px; }
   .hero figure { padding: 5px; border-radius: 13px; }
-  .hero img { border-radius: 9px; aspect-ratio: 4 / 3; object-fit: cover; object-position: 48% 0; }
+  .hero img, .shot { aspect-ratio: 4 / 3; object-fit: cover; object-position: 48% 0; }
+  .hero img { border-radius: 9px; }
+  .words h1 { font-size: 8.9vw; }
   .rows > * { grid-template-columns: minmax(0, 1fr); }
   .rows span { justify-self: start; }
   .sites { grid-template-columns: minmax(0, 1fr); }
   .wires { grid-template-columns: 1fr; height: 40px; }
   .wires i:not(:first-child) { display: none; }
-  .code > p { padding-inline: 20px; }
-  .code pre { padding-inline: 20px; font-size: 14px; }
+  .code > p { padding-inline: 16px; }
+  .code pre { padding-inline: 16px; }
+  .code pre:not(.cols) { white-space: pre-wrap; }
+  .code code { overflow-wrap: anywhere; }
+  .code pre code { font-size: min(.88em, 3.2vw); }
+  .code pre:not(.cols) { word-break: break-all; }
+  .steps > li { padding-left: 54px; }
+  .steps .code { margin-left: -54px; }
+  .steps .code pre { padding: 20px 88px 20px 16px; word-break: normal; }
+  .steps > li:not(:last-child)::after { display: none; }
   .lead-form { grid-template-columns: minmax(0, 1fr); }
   .stack thead { display: none; }
   .stack tr { display: block; padding-block: 20px; border-bottom: 1px solid var(--line); }

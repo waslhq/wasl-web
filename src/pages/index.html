@@ -24,7 +24,7 @@ description: Connect your systems, publish APIs, and give AI agents approved acc
       <p class="lead">Draw a Flow in Studio, or write it in JavaScript. Once it is deployed as an API, you can also offer it to agents as an MCP tool, with the same policies and the same audit trail. There is no second version to build or secure.</p>
     </div>
     <div class="pair gap">
-      <div class="code"><p>An app calls it as an API</p><pre><code>curl -X POST https://api.example.com/orders \
+      <div class="code"><p>An app calls it as an API</p><pre><code>curl https://api.example.com/orders \
   -H "x-api-key: $APP_KEY" \
   -H "content-type: application/json" \
   -d '{"orderId": "EXP-1001",
@@ -33,8 +33,9 @@ description: Connect your systems, publish APIs, and give AI agents approved acc
 Authorization: Bearer $AGENT_TOKEN
 
 {"method": "tools/call", "params": {
-  "name": "fulfil-order", "arguments": {
-    "orderId": "EXP-1001", "customerId": "C-42"}}}</code></pre></div>
+  "name": "fulfil-order",
+  "arguments": {"orderId": "EXP-1001",
+                "customerId": "C-42"}}}</code></pre></div>
     </div>
     <p class="small" style="margin-top:20px">Shortened to show the idea. The <a href="{{docs}}/tutorials/mcp-served">MCP tutorial</a> has the full request.</p>
   </div>

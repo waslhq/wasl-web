@@ -8,8 +8,8 @@ description: Publish, secure and limit APIs with 48 built-in policies, versioned
     <p class="sub">Put a gateway in front of a service you have, or build the API in a Flow. Add sign-in and limits, release it, and let developers help themselves.</p>
     <div class="acts"><a class="btn white" href="/developers.html#get">Try it</a><a class="btn line" href="{{docs}}/gateways/api">API Gateway docs</a></div>
   </div>
-  <div class="code"><p>A call with an App key</p><pre><code>curl -i https://api.example.com/orders/EXP-1001 \
-  -H "x-api-key: $APP_KEY"
+  <div class="code"><p>A call with an App key</p><pre><code>curl -i -H "x-api-key: $APP_KEY" \
+  https://api.example.com/orders/EXP-1001
 
 HTTP/1.1 200 OK
 X-RateLimit-Limit: 100
