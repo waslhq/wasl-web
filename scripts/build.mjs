@@ -3,6 +3,7 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { site, redirects } from './site.mjs';
+import { ribbon } from './ribbon.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const src = path.join(root, 'src');
@@ -13,6 +14,7 @@ const read = (...parts) => fs.readFile(path.join(src, ...parts), 'utf8');
 function render(text) {
   return text
     .replace(/<!--if released-->([\s\S]*?)<!--else-->([\s\S]*?)<!--end-->/g, (_, yes, no) => (site.released ? yes : no))
+    .replaceAll('{{ribbon}}', ribbon(true))
     .replaceAll('{{docs}}', site.docs)
     .replaceAll('{{url}}', site.url)
     .replaceAll('{{year}}', String(new Date().getFullYear()));
@@ -38,6 +40,7 @@ if (site.released && !process.env.WASL_WEB_RELEASED && !pages.includes('terms.ht
 await fs.rm(dist, { recursive: true, force: true, maxRetries: 5, retryDelay: 100 });
 await fs.cp(path.join(src, 'public'), dist, { recursive: true });
 for (const name of ['styles.css', 'app.js']) await fs.copyFile(path.join(src, name), path.join(dist, name));
+await fs.writeFile(path.join(dist, 'img', 'ribbon.svg'), ribbon(false));
 if (site.released) await fs.copyFile(path.join(src, 'compose.yaml'), path.join(dist, 'compose.yaml'));
 
 const listed = [];

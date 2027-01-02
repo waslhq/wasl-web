@@ -19,17 +19,27 @@
   const nav = document.querySelector('#menu');
   const toggle = document.querySelector('#menuButton');
   const platform = document.querySelector('#platformMenu');
-  toggle.addEventListener('click', () => {
-    const open = nav.classList.toggle('open');
+  const showMenu = (open) => {
+    nav.classList.toggle('open', open);
     toggle.setAttribute('aria-expanded', String(open));
+    toggle.textContent = open ? 'Close' : 'Menu';
+  };
+  toggle.addEventListener('click', () => showMenu(!nav.classList.contains('open')));
+  // A link to a place on the same page loads nothing, so the menu has to close itself.
+  nav.addEventListener('click', (event) => {
+    if (event.target.closest('a')) showMenu(false);
   });
   document.addEventListener('click', (event) => {
     if (!platform.contains(event.target)) platform.open = false;
   });
   document.addEventListener('keydown', (event) => {
-    if (event.key === 'Escape' && platform.open) {
+    if (event.key !== 'Escape') return;
+    if (platform.open) {
       platform.open = false;
       platform.querySelector('summary').focus();
+    } else if (nav.classList.contains('open')) {
+      showMenu(false);
+      toggle.focus();
     }
   });
 

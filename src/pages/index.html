@@ -3,60 +3,68 @@ title: Wasl: API management, integration and AI governance
 description: Connect your systems, publish APIs, and give AI agents approved access, on one platform you run on your own infrastructure. Free for developers.
 -->
 <section class="hero">
+  {{ribbon}}
   <div class="words">
-    <h1>Integrate your systems. Govern every call.</h1>
+    <h1>Integrate your systems. <br>Govern every call.</h1>
     <p>Wasl is one platform for enterprise integration, API management and AI. Connect the systems you have, publish them as APIs, and give AI agents approved access, all on your own infrastructure.</p>
     <div class="acts">
       <a class="btn white" href="/developers.html#get"><!--if released-->Download for free<!--else-->Get early access<!--end--></a>
       <a class="btn line" href="{{docs}}">Read the docs</a>
     </div>
   </div>
-  <svg viewBox="60 0 680 720" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Calls from apps, partners and AI agents pass through Wasl to your systems">
-    <path class="chan" d="M600,-60 V120 C600,275 520,350 400,350 C280,350 200,425 200,580 V780"/>
-    <g class="tok"><rect x="-78" y="-20" width="156" height="40" rx="8"/><text y="6">GET /orders</text></g>
-    <g class="tok"><rect x="-78" y="-20" width="156" height="40" rx="8"/><text y="6">tools/call</text></g>
-    <g class="tok"><rect x="-78" y="-20" width="156" height="40" rx="8"/><text y="6">order.created</text></g>
-    <g class="tok"><rect x="-78" y="-20" width="156" height="40" rx="8"/><text y="6">chat request</text></g>
-    <g class="ends"><text x="494" y="112" text-anchor="end">Apps, partners</text><text x="494" y="137" text-anchor="end">and AI agents</text>
-    <text x="312" y="600">Your systems</text></g>
-  </svg>
+  <figure>
+    <img src="/img/flow-canvas.jpg" width="1432" height="650" alt="Flow Canvas in Wasl Studio: an order API looks up a customer, checks that it is active, fetches prices and enriches each order line">
+  </figure>
 </section>
 
 <section class="band">
   <div class="in">
-    <h2>Build an integration once. Serve it to apps and to AI agents.</h2>
-    <p class="lead">Draw a Flow in Studio, or write it in JavaScript. Once it is deployed as an API, you can also offer it to agents as an MCP tool, with the same policies and the same audit trail. There is no second version to build or secure.</p>
-    <figure class="gap">
-      <img class="shot" src="/img/flow-canvas.jpg" width="1432" height="650" alt="Flow Canvas in Wasl Studio: an order API looks up a customer, checks that it is active, fetches prices and enriches each order line">
-      <figcaption>Flow Canvas in Wasl Studio, with an example order Flow.</figcaption>
-    </figure>
-    <div class="split start gap">
-      <div class="code"><p>An app calls it as an API</p><pre><code>curl -X POST https://api.example.com/orders \
+    <div class="intro">
+      <h2>Build an integration once. Serve it to apps and to AI agents.</h2>
+      <p class="lead">Draw a Flow in Studio, or write it in JavaScript. Once it is deployed as an API, you can also offer it to agents as an MCP tool, with the same policies and the same audit trail. There is no second version to build or secure.</p>
+    </div>
+    <div class="pair gap">
+      <div class="code"><p>An app calls it as an API</p><pre><code>curl https://api.example.com/orders \
   -H "x-api-key: $APP_KEY" \
   -H "content-type: application/json" \
-  -d '{"orderId": "EXP-1001", "customerId": "C-42"}'</code></pre></div>
+  -d '{"orderId": "EXP-1001",
+       "customerId": "C-42"}'</code></pre></div>
       <div class="code"><p>An AI agent calls it as a tool</p><pre><code>POST /mcp/order-tools
 Authorization: Bearer $AGENT_TOKEN
 
 {"method": "tools/call", "params": {
   "name": "fulfil-order",
-  "arguments": {"orderId": "EXP-1001", "customerId": "C-42"}}}</code></pre></div>
+  "arguments": {"orderId": "EXP-1001",
+                "customerId": "C-42"}}}</code></pre></div>
     </div>
-    <p class="small" style="margin-top:16px">Shortened to show the idea. The <a href="{{docs}}/tutorials/mcp-served">MCP tutorial</a> has the full request.</p>
+    <p class="small" style="margin-top:20px">Shortened to show the idea. The <a href="{{docs}}/tutorials/mcp-served">MCP tutorial</a> has the full request.</p>
   </div>
 </section>
 
 <section class="band tint">
   <div class="in">
-    <h2>Start with what you need. Add the rest later.</h2>
-    <p class="lead">Each kind of traffic has its own runtime, so a slow model call never holds up your APIs. All of them are built, released and watched from Studio.</p>
-    <div class="rows gap">
-      <a href="/integration.html"><h3>Integration</h3><p>Connect REST, SOAP, databases, queues and SaaS. Map fields, handle errors, and run long work as background jobs with retries.</p><span>See integration</span></a>
-      <a href="/api-gateway.html"><h3>API Gateway</h3><p>Publish APIs with sign-in, rate limits, validation and caching. Developers find them and get keys in your own portal.</p><span>See API Gateway</span></a>
-      <a href="/ai-gateway.html"><h3>AI Gateway</h3><p>One OpenAI-compatible address for your model providers, with spending caps, personal-data masking and failover.</p><span>See AI Gateway</span></a>
-      <a href="/mcp-gateway.html"><h3>MCP Gateway</h3><p>Agents see only the tools you grant them. Sensitive tools can wait for a person to approve. In Preview.</p><span>See MCP Gateway</span></a>
-      <a href="/event-gateway.html"><h3>Event Gateway</h3><p>Let partners and web apps publish to Kafka and read from it over plain HTTP, without opening the broker.</p><span>See Event Gateway</span></a>
+    <div class="intro">
+      <h2>Start with what you need. Add the rest later.</h2>
+      <p class="lead">Each kind of traffic has its own runtime, so a slow model call never holds up your APIs. All of them are built, released and watched from Studio.</p>
     </div>
+    <div class="parts gap">
+      <a class="wide" href="/integration.html">
+        <div class="pic chain" aria-hidden="true"><i>Look up customer</i><i>Fetch prices</i><i>Create order</i></div>
+        <h3>Integration</h3><p>Connect REST, SOAP, databases, queues and SaaS. Map fields, handle errors, and run long work as background jobs with retries.</p></a>
+      <a class="wide" href="/api-gateway.html">
+        <div class="pic lines" aria-hidden="true"><i>GET /orders/EXP-1001<b>200</b></i><i>GET /orders/EXP-1002<b>200</b></i><i>No App key<b class="no">401</b></i></div>
+        <h3>API Gateway</h3><p>Publish APIs with sign-in, rate limits, validation and caching. Developers find them and get keys in your own portal.</p></a>
+      <a href="/ai-gateway.html">
+        <div class="pic meter" aria-hidden="true"><i>Support assistant<b>$312 of $500</b></i><u><s style="width:62%"></s></u><i>Research script<b>Stopped at cap</b></i><u><s style="width:100%"></s></u></div>
+        <h3>AI Gateway</h3><p>One OpenAI-compatible address for your model providers, with spending caps, personal-data masking and failover.</p></a>
+      <a href="/mcp-gateway.html">
+        <div class="pic lines" aria-hidden="true"><i>find-order<b>Allowed</b></i><i>issue-refund<b>Needs approval</b></i><i>delete-customer<b class="no">Hidden</b></i></div>
+        <h3>MCP Gateway <em>Preview</em></h3><p>Agents see only the tools you grant them. Sensitive tools can wait for a person to approve.</p></a>
+      <a href="/event-gateway.html">
+        <div class="pic lines" aria-hidden="true"><i>order.created<b>EXP-1001</b></i><i>order.paid<b>EXP-1001</b></i><i>order.shipped<b>EXP-0998</b></i></div>
+        <h3>Event Gateway</h3><p>Let partners and web apps publish to Kafka and read from it over plain HTTP, without opening the broker.</p></a>
+    </div>
+    <p class="small" style="margin-top:20px">The pictures show example data.</p>
   </div>
 </section>
 
@@ -84,10 +92,10 @@ Authorization: Bearer $AGENT_TOKEN
     <h2>Connect what you already run.</h2>
     <p class="lead">Call any REST or SOAP service directly. Use a connector for everything else, or describe your own in a single YAML file (Beta).</p>
     <div class="names gap">
-      <div><h3>Databases and search</h3><ul><li>PostgreSQL, MySQL, Oracle and others over JDBC</li><li>MongoDB (Beta)</li><li>Redis</li><li>OpenSearch (Beta)</li><li>pgvector (Beta)</li></ul></div>
-      <div><h3>Messaging</h3><ul><li>Kafka</li><li>RabbitMQ (Beta)</li><li>MQTT (Beta)</li><li>Amazon SQS and SNS (Beta)</li></ul></div>
-      <div><h3>Files and services</h3><ul><li>Object storage (Beta)</li><li>REST</li><li>SOAP 1.1 and 1.2</li></ul></div>
-      <div><h3>SaaS, in Preview</h3><ul><li>Salesforce and ServiceNow</li><li>HubSpot and Stripe</li><li>Slack and Atlassian</li><li>Google Workspace</li><li>Microsoft Graph</li></ul></div>
+      <div><h3>Databases and search</h3><ul><li>PostgreSQL, MySQL, Oracle and others over JDBC</li><li>MongoDB <em>Beta</em></li><li>Redis</li><li>OpenSearch <em>Beta</em></li><li>pgvector <em>Beta</em></li></ul></div>
+      <div><h3>Messaging</h3><ul><li>Kafka</li><li>RabbitMQ <em>Beta</em></li><li>MQTT <em>Beta</em></li><li>Amazon SQS and SNS <em>Beta</em></li></ul></div>
+      <div><h3>Files and services</h3><ul><li>Object storage <em>Beta</em></li><li>REST</li><li>SOAP 1.1 and 1.2</li></ul></div>
+      <div><h3>SaaS <em>Preview</em></h3><ul><li>Salesforce and ServiceNow</li><li>HubSpot and Stripe</li><li>Slack and Atlassian</li><li>Google Workspace</li><li>Microsoft Graph</li></ul></div>
     </div>
     <div class="links"><a href="{{docs}}/plugins/adapters">See every connector and its status</a><a href="{{docs}}/plugins/declarative">Write your own</a></div>
   </div>
@@ -113,12 +121,12 @@ Authorization: Bearer $AGENT_TOKEN
   </div>
 </section>
 
-<section class="band dark">
+<section class="band">
   <div class="in split">
     <div>
       <h2>Free for developers, with every feature.</h2>
       <p class="lead">The Developer Edition is the same software companies run in production. It needs Docker and one file, and starts with a working API you can call.</p>
-      <div class="acts"><a class="btn" href="/developers.html"><!--if released-->Get the Developer Edition<!--else-->See the Developer Edition<!--end--></a><a class="btn line" href="/pricing.html">Compare editions</a></div>
+      <div class="acts"><a class="btn" href="/developers.html"><!--if released-->Get the Developer Edition<!--else-->See the Developer Edition<!--end--></a><a class="btn quiet" href="/pricing.html">Compare editions</a></div>
     </div>
     <div class="code"><p>Start Wasl and call the sample API</p><pre><code>docker compose run --rm start
 

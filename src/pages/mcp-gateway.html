@@ -9,7 +9,7 @@ description: Offer your APIs and Flows to AI agents as MCP tools. Grant tools on
     <p class="sub">Turn APIs and Flows you already run into tools for agents. Each agent sees only what you grant, and you can see and stop every call.</p>
     <div class="acts"><a class="btn white" href="/#contact">Contact us</a><a class="btn line" href="{{docs}}/gateways/mcp">MCP Gateway docs</a></div>
   </div>
-  <div class="code"><p>What a support agent may do</p><pre><code>find-order        allowed
+  <div class="code"><p>What a support agent may do</p><pre class="cols"><code>find-order        allowed
 track-shipment    allowed
 issue-refund      a person must approve
 delete-customer   not visible</code></pre></div>
@@ -33,6 +33,6 @@ delete-customer   not visible</code></pre></div>
 
 <section class="band"><div class="in">
   <h2>What to know first.</h2>
-  <ul class="plain"><li>The gateway serves the 2026-07-28 version of MCP. Check that your agent's client supports it.</li><li>It serves tools. Other parts of MCP are not offered.</li><li>The Helm chart starts one MCP Gateway replica. You can run more, which share their limits through Redis.</li><li>An A2A gateway, for calls between agents, is in an earlier Preview.</li></ul>
+  <ul class="plain"><li>The gateway serves the 2026-07-28 version of MCP. Check that your agent's client supports it.</li><li>Besides tools, it can serve prompts and resources that you choose. An agent sees only those you grant it.</li><li>The Helm chart starts one MCP Gateway replica. You can run more, which share their limits through Redis.</li><li>An A2A gateway, for calls between agents, is in an earlier Preview.</li></ul>
   <div class="links"><a href="{{docs}}/tutorials/mcp-served">Publish your first tools</a><a href="{{docs}}/gateways/mcp/configure">Configure a server</a><a href="{{docs}}/gateways/a2a">A2A Preview</a></div>
 </div></section>

@@ -16,7 +16,10 @@ client = OpenAI(
 )
 client.chat.completions.create(
     model="support-assistant",
-    messages=[{"role": "user", "content": "Where is my order?"}],
+    messages=[{
+        "role": "user",
+        "content": "Where is my order?",
+    }],
 )</code></pre></div>
 </div></section>
 

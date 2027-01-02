@@ -8,11 +8,14 @@ description: Let partners, web and mobile apps publish to Kafka and read from it
     <p class="sub">Partners and apps send and receive events over HTTP with their own key. Your brokers stay inside your network.</p>
     <div class="acts"><a class="btn white" href="/#contact">Contact us</a><a class="btn line" href="{{docs}}/gateways/event">Event Gateway docs</a></div>
   </div>
-  <div><div class="code"><p>Publish an event</p><pre><code>curl -X POST https://events.example.com/events/orders/records \
+  <div><div class="code"><p>Publish an event</p><pre><code>curl -X POST \
+  https://events.example.com/events/orders/records \
   -H "x-api-key: $EVENT_KEY" \
   -H "content-type: application/json" \
-  -d '{"orderId": "order-123", "status": "created"}'</code></pre></div>
-  <div class="code"><p>Read events as they arrive</p><pre><code>curl -N -G https://events.example.com/events/orders/stream \
+  -d '{"orderId": "order-123",
+       "status": "created"}'</code></pre></div>
+  <div class="code"><p>Read events as they arrive</p><pre><code>curl -N -G \
+  https://events.example.com/events/orders/stream \
   -d subscriptionId=web \
   -H "x-api-key: $EVENT_KEY"</code></pre></div></div>
 </div></section>
